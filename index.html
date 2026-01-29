@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GreenGrid Pulse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>🌱 GreenGrid</h2>
+<button onclick="switchPage('home')">Home</button>
+<button onclick="switchPage('dashboard')">Dashboard</button>
+<button onclick="switchPage('air')">Air Quality</button>
+<button onclick="switchPage('water')">Save Water</button>
+<button onclick="switchPage('trees')">Track Trees</button>
+<button onclick="switchPage('alerts')">Alerts</button>
+<button onclick="switchPage('community')">Community</button>
+<button onclick="switchPage('about')">About</button>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<section id="home" class="page active hero">
+<h1>GreenGrid Pulse</h1>
+<p>Environmental intelligence for a cleaner, healthier and greener future.</p>
+
+<div class="hero-cards">
+<div class="mini" onclick="switchPage('air')">🌍 Monitor Air</div>
+<div class="mini" onclick="switchPage('water')">💧 Save Water</div>
+<div class="mini" onclick="switchPage('trees')">🌳 Track Trees</div>
+</div>
+
+<button class="primary" onclick="switchPage('dashboard')">Enter Dashboard</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<h1>Dashboard Overview</h1>
+
+<p class="desc">
+A unified view of environmental health, conservation efforts and community action.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🌍 Air Quality Index</h3>
+<h2 id="aqi">0</h2>
+<p>Live indicator of pollution levels around your area.</p>
+</div>
+
+<div class="card">
+<h3>♻ Smart Waste Sorting</h3>
+<p>Upload an image and our AI simulates identifying recyclable, organic or hazardous waste.</p>
+<input type="file">
+<button onclick="sortWaste()">Analyze Waste</button>
+<p id="wasteResult"></p>
+</div>
+
+<div class="card">
+<h3>⭐ Eco Impact Points</h3>
+<h2 id="points">0</h2>
+<p>Earn points by saving water, planting trees and helping the community.</p>
+</div>
+
+<div class="card">
+<h3>💧 Weekly Water Consumption</h3>
+<p>Track your household usage patterns.</p>
+<canvas id="waterChart"></canvas>
+</div>
+
+</div>
+</section>
+
+<!-- AIR QUALITY -->
+<section id="air" class="page">
+<h1>🌍 Air Quality Monitoring</h1>
+
+<p class="desc">
+Air quality directly impacts respiratory health, heart conditions and overall wellbeing.
+GreenGrid analyzes pollution hotspots to help citizens make safer daily decisions.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Current AQI Level</h3>
+<h2 id="airValue">45</h2>
+<p>Status: Good – Outdoor activities are safe.</p>
+</div>
+
+<div class="card">
+<h3>Pollution Zones Map</h3>
+<div id="airMap"></div>
+<p>
+Red zones indicate heavy traffic and industrial emissions.
+Green zones represent cleaner residential areas.
+</p>
+</div>
+
+<div class="card">
+<h3>Health Recommendations</h3>
+<ul>
+<li>Avoid outdoor workouts during peak traffic hours.</li>
+<li>Use masks on moderate or poor AQI days.</li>
+<li>Grow indoor plants to improve air quality.</li>
+<li>Prefer cycling or walking for short distances.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- WATER -->
+<section id="water" class="page">
+<h1>💧 Water Conservation</h1>
+
+<p class="desc">
+Fresh water is a limited resource. GreenGrid promotes mindful usage through daily tracking,
+tips and behavioral nudges to reduce wastage.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Daily Saving Goal</h3>
+<h2>120 Liters</h2>
+<p>Average household target to prevent overconsumption.</p>
+<button onclick="logWater()">Log Saved Water</button>
+</div>
+
+<div class="card">
+<h3>Practical Conservation Tips</h3>
+<ul>
+<li>Turn off taps while brushing.</li>
+<li>Reuse RO water for cleaning.</li>
+<li>Fix leaking pipes immediately.</li>
+<li>Harvest rainwater when possible.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Your Contribution</h3>
+<p id="waterSaved">Saved today: 0L</p>
+<p>Every drop saved contributes to long-term water security.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TREES -->
+<section id="trees" class="page">
+<h1>🌳 Tree Plantation Tracker</h1>
+
+<p class="desc">
+Trees reduce heat, absorb pollutants, support biodiversity and improve mental health.
+This module visualizes local plantations and encourages participation.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Tree Distribution Map</h3>
+<div id="treeMap"></div>
+<p>Each marker represents a planted or registered tree.</p>
+</div>
+
+<div class="card">
+<h3>Nearby Trees</h3>
+<p id="treeCount"></p>
+<button onclick="plantTree()">Plant Virtual Tree</button>
+<p>Simulate planting and inspire real-world action.</p>
+</div>
+
+<div class="card">
+<h3>Environmental Benefits</h3>
+<ul>
+<li>Reduce urban heat islands</li>
+<li>Improve air filtration</li>
+<li>Prevent soil erosion</li>
+<li>Support wildlife habitats</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- ALERTS -->
+<section id="alerts" class="page">
+<h1>Environmental Alerts</h1>
+
+<p class="desc">
+Timely notifications help prevent health risks and promote sustainable habits.
+</p>
+
+<div class="alert" onclick="notify('High AQI detected')">
+⚠ High Air Pollution Detected – Consider staying indoors
+</div>
+
+<div class="alert" onclick="notify('Save water today')">
+💧 Water Usage Above Normal – Reduce consumption today
+</div>
+
+<div class="alert" onclick="notify('Tree plantation nearby')">
+🌳 New Tree Plantation Drive Near You
+</div>
+
+</section>
+
+<!-- COMMUNITY -->
+<section id="community" class="page">
+<h1>Community Hub</h1>
+
+<p class="desc">
+A shared space where citizens contribute, inspire others and collectively protect nature.
+</p>
+
+<div class="post">
+Planted 3 trees today 🌳
+<button onclick="like(this)">❤️ 0</button>
+</div>
+
+<div class="post">
+Saved 20 liters of water 💧
+<button onclick="like(this)">❤️ 0</button>
+</div>
+
+<div class="post">
+Organized local cleanup drive ♻
+<button onclick="like(this)">❤️ 0</button>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page about">
+<h1>About GreenGrid Pulse</h1>
+
+<p>
+GreenGrid Pulse is an AI-powered environmental awareness and action platform designed to help individuals,
+communities and cities monitor ecological health in real time.
+</p>
+
+<p>
+The platform integrates air quality monitoring, water conservation tracking and tree plantation visualization
+into a unified digital ecosystem. By combining data insights with simple behavioral nudges, GreenGrid aims to
+encourage sustainable habits at a grassroots level.
+</p>
+
+<p>
+Our mission is to bridge the gap between environmental data and everyday action.
+Small contributions — saving water, planting trees, reducing emissions — collectively create massive impact.
+</p>
+
+<p>
+Built for students, smart cities, NGOs and eco-conscious citizens, GreenGrid Pulse empowers people to take
+ownership of their environment and build a resilient future.
+</p>
+
+<p>
+Together, we can transform awareness into action 🌱
+</p>
+
+</section>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
